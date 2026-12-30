@@ -1,32 +1,29 @@
+---
+layout: null
+---
+{%- assign profile = site.data.profile -%}
 <!DOCTYPE html>
-
-<!--
-  Theme: change the class on the html tag to one of
-  - theme-auto: follows the visitor's system preference
-  - theme-light: always light
-  - theme-dark: always dark
--->
-<html class="theme-auto" lang="en">
+<html class="theme-{{ profile.theme | default: 'auto' }}" lang="en">
 
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Kunal Gupta | Links</title>
-    <link rel="icon" href="https://gravatar.com/avatar/e5379fb4f3dd89919b46c13ba2b6e838?s=64">
+    <title>{{ site.title | escape }}</title>
+    <link rel="icon" href="{{ profile.avatar }}?s=64">
 
-    <meta name="description" content="Kunal Gupta — Principal Software Engineer at ClickHouse. Blog, resume and profiles in one place.">
-    <link rel="canonical" href="https://links.stackpwn.in/">
-    <meta name="author" content="Kunal Gupta">
+    <meta name="description" content="{{ profile.description | escape }}">
+    <link rel="canonical" href="{{ site.url }}/">
+    <meta name="author" content="{{ profile.name | escape }}">
 
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Kunal Gupta | Links">
-    <meta property="og:description" content="Principal Software Engineer at ClickHouse. Blog, resume and profiles in one place.">
-    <meta property="og:url" content="https://links.stackpwn.in/">
-    <meta property="og:image" content="https://gravatar.com/avatar/e5379fb4f3dd89919b46c13ba2b6e838?s=400">
+    <meta property="og:title" content="{{ site.title | escape }}">
+    <meta property="og:description" content="{{ profile.description | escape }}">
+    <meta property="og:url" content="{{ site.url }}/">
+    <meta property="og:image" content="{{ profile.avatar }}?s=400">
     <meta name="twitter:card" content="summary">
 
     <link rel="preload" href="fonts/open-sans-v34-vietnamese_latin-ext_latin_hebrew_greek-ext_greek_cyrillic-ext_cyrillic-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,6 +33,7 @@
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/brands.css">
+    <link rel="stylesheet" href="css/custom.css">
   </head>
 
   <body>
@@ -44,31 +42,27 @@
       <div class="column">
         <main>
 
-          <!-- Avatar shape: avatar--rounded, avatar--soft or avatar--none -->
-          <img class="avatar avatar--rounded"
-               src="https://gravatar.com/avatar/e5379fb4f3dd89919b46c13ba2b6e838?s=128"
-               srcset="https://gravatar.com/avatar/e5379fb4f3dd89919b46c13ba2b6e838?s=256 2x"
-               alt="Kunal Gupta" width="128" height="128" fetchpriority="high">
+          <img class="avatar avatar--{{ profile.avatar_shape | default: 'rounded' }}"
+               src="{{ profile.avatar }}?s=128"
+               srcset="{{ profile.avatar }}?s=256 2x"
+               alt="{{ profile.name | escape }}" width="128" height="128" fetchpriority="high">
 
-          <h1>Kunal Gupta</h1>
+          <h1>{{ profile.name | escape }}</h1>
 
-          <p>Principal Software Engineer @ ClickHouse</p>
+          <p>{{ profile.tagline | escape }}</p>
 
-          <!--
-            Buttons. Each one is a single <a>. The second class picks the colours
-            (see css/brands.css); the icon comes from images/icons/.
-          -->
           <nav class="button-stack" aria-label="Links">
+            {%- for group in site.data.links %}
 
-            <a class="button button-default" href="https://blog.stackpwn.in" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-blog.svg" alt="Blog Icon">Blog</a>
-
-            <a class="button button-default" href="https://resume.stackpwn.in" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-cloud.svg" alt="Resume Icon">Resume</a>
-
-            <a class="button button-github" href="https://github.com/iamKunal" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/github.svg" alt="GitHub Logo">GitHub</a>
-
-            <a class="button button-linked" href="https://www.linkedin.com/in/assaxor" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/linkedin.svg" alt="LinkedIn Logo">LinkedIn</a>
-
-            <a class="button button-x" href="https://twitter.com/assaxor" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/x.svg" alt="X Logo">X</a>
+            <div class="link-section">
+              {%- if group.section %}
+              <h2 class="section-title">{{ group.section | escape }}</h2>
+              {%- endif %}
+              {%- for link in group.links %}
+              <a class="button button-{{ link.style | default: 'default' }}" href="{{ link.url }}" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/{{ link.icon | default: 'generic-website' }}.svg" alt="">{{ link.title | escape }}</a>
+              {%- endfor %}
+            </div>
+            {%- endfor %}
 
           </nav>
         </main>

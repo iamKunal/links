@@ -2,18 +2,22 @@
 
 Link page served at https://links.stackpwn.in via GitHub Pages.
 
-Plain HTML and CSS, no build step. Based on [LittleLink](https://github.com/sethcottle/littlelink) (MIT, see `LICENSE.md`).
+A single Jekyll page driven by YAML. Styling and icons come from [LittleLink](https://github.com/sethcottle/littlelink) (MIT, see `LICENSE.md`).
 
 ## Editing
 
-- **Links:** each button is one `<a>` in `index.html`. The second class (`button-github`, `button-default`, ...) picks the colours from `css/brands.css`; the icon is a file in `images/icons/`.
-- **Theme:** set the class on `<html>` to `theme-auto`, `theme-light` or `theme-dark`.
-- **Look:** page colours, fonts and sizes are in `css/style.css`; per-button colours are the `--button-text`, `--button-background` and `--button-border` variables in `css/brands.css`.
+- **Links and sections:** `_data/links.yml`. Each section has a title and a list of links; each link has `title`, `url`, `style` and `icon`.
+  - `style` is a `button-<style>` class in `css/brands.css` (for example `github`, `linked`, `x`, `default`).
+  - `icon` is a file name in `images/icons/` without `.svg`.
+- **Name, tagline, avatar, theme:** `_data/profile.yml`.
+- **Look:** section and other local styles are in `css/custom.css`. `css/style.css`, `css/brands.css` and `css/reset.css` are LittleLink's files, kept unmodified so they are easy to update.
+- **Markup:** `index.html`.
 
 ## Preview
 
 ```sh
-python3 -m http.server 4001
+bundle install
+bundle exec jekyll serve --port 4001
 ```
 
 Then open http://localhost:4001.

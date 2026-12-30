@@ -1,0 +1,11 @@
+name: "Kunal Gupta"
+tagline: "Principal Software Engineer @ ClickHouse"
+
+# Shown in search results and link previews.
+description: "Principal Software Engineer at ClickHouse. Blog, resume and profiles in one place."
+
+# Image URL without a size; the page appends ?s=<pixels> (Gravatar style).
+avatar: "https://gravatar.com/avatar/e5379fb4f3dd89919b46c13ba2b6e838"
+avatar_shape: rounded   # rounded | soft | none
+
+theme: auto             # auto | light | dark

@@ -1,0 +1,22 @@
+/* Local additions on top of LittleLink's stylesheets. */
+
+/* Sections: a titled group of buttons */
+.link-section {
+	display:flex;
+	flex-direction:column;
+	align-items:center;
+	margin-bottom:var(--spacing-m);
+}
+.section-title {
+	margin:0 0 var(--spacing-s) 0;
+	font-size:0.875rem;
+	font-weight:700;
+	letter-spacing:0.08em;
+	text-transform:uppercase;
+	opacity:0.65;
+}
+
+/* Bottom breathing room now that there is no footer */
+main {
+	padding-bottom:var(--spacing-xl);
+}

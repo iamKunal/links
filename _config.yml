@@ -1,0 +1,11 @@
+# Site settings. Links live in _data/links.yml, profile text in _data/profile.yml.
+title: "Kunal Gupta | Links"
+url: "https://links.stackpwn.in"
+baseurl: ""
+
+exclude:
+  - README.md
+  - LICENSE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

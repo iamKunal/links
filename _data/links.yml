@@ -1,0 +1,40 @@
+# One entry per section, shown top to bottom. Leave out `section` for an untitled group.
+#
+# Each link takes:
+#   title  button text
+#   url    where it goes
+#   style  colour scheme: a `button-<style>` class in css/brands.css (default: default)
+#   icon   file name in images/icons/ without .svg (default: generic-website)
+
+- section: About
+  links:
+    - title: Blog
+      url: https://blog.stackpwn.in
+      style: default
+      icon: generic-blog
+    - title: Resume
+      url: https://resume.stackpwn.in
+      style: default
+      icon: generic-cloud
+
+- section: Code
+  links:
+    - title: GitHub (work)
+      url: https://github.com/iamKunalGupta
+      style: github
+      icon: github
+    - title: GitHub (personal)
+      url: https://github.com/iamKunal
+      style: github
+      icon: github
+
+- section: Social
+  links:
+    - title: LinkedIn
+      url: https://www.linkedin.com/in/assaxor
+      style: linked
+      icon: linkedin
+    - title: X
+      url: https://twitter.com/assaxor
+      style: x
+      icon: x
