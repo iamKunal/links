@@ -12,10 +12,18 @@
       url: https://blog.stackpwn.in
       style: default
       icon: generic-blog
+    - title: LinkedIn
+      url: https://www.linkedin.com/in/assaxor
+      style: linked
+      icon: linkedin
     - title: Resume
       url: https://resume.stackpwn.in
       style: default
       icon: generic-cloud
+    - title: Email
+      url: mailto:assaxor@gmail.com
+      style: default
+      icon: generic-email
 
 - section: Code
   links:
@@ -27,14 +35,33 @@
       url: https://github.com/iamKunal
       style: github
       icon: github
+    - title: Stack Overflow
+      url: https://stackoverflow.com/users/2232134/kunal-gupta
+      style: stack-overflow
+      icon: stack-overflow
+    - title: CTFtime
+      url: https://ctftime.org/user/18637
+      style: default
+      icon: generic-code
 
 - section: Social
   links:
-    - title: LinkedIn
-      url: https://www.linkedin.com/in/assaxor
-      style: linked
-      icon: linkedin
     - title: X
       url: https://twitter.com/assaxor
       style: x
       icon: x
+    - title: Instagram
+      url: https://instagram.com/KunalKaranGupta
+      style: instagram
+      icon: instagram
+    - title: Facebook
+      url: https://facebook.com/assaxor
+      style: faceb
+      icon: facebook
+
+- section: Gaming
+  links:
+    - title: Steam
+      url: https://steamcommunity.com/id/Assaxor
+      style: steam
+      icon: steam
